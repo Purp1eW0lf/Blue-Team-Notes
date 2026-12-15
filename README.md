@@ -1976,6 +1976,7 @@ Query timezone on an endpoint. Look for the TimeZoneKeyName value
 
 Query the drives on the endpoint 
 * `HKLM\SYSTEM\MountedDevices`
+* `HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Shares`
 
 Query the services on this machine, and if you want to see more about one of the results just add it to the path
 * `HKLM\SYSTEM\CurrentControlSet\Services`
