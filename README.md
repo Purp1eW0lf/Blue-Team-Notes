@@ -6112,6 +6112,25 @@ There are some other logs that you’ll pull on if the context is appropiate
 
 * Where a threat actor runs something like `netsh advfirewall firewall add rule name="allow RemoteDesktop" dir=in protocol=TCP localport=3389 action=allow`, this log records this.
 
+##### WindowsAdminCenter
+WAC can be exposed to the public internet, brute forced, and provision initial access to a machine.
+
+Relevant logs below. Unfortunately source/attacker IPs do not make it into any of the logs
+
+```
+C:\Windows\System32\winevt\Logs\WindowsAdminCenter.evtx 
+# Event IDs 1, 2, 13, 16, 102, 105, 402. 
+# EID 2 is most important, HTTP style status codes here. 
+
+C:\Windows\System32\winevt\Logs\security.evtx # 4624/2625 
+# ProcessName=C:\Program Files\WindowsAdminCenter\Service\WindowsAdminCenter.exe
+# LogonType=8
+```
+
+It seems that WAC initial access then uses/is PowerShell remoting / WinRM (wsmprovhost.exe/) as the parent process for command execution. You can use WinRM log to correlate.
+`C:\Windows\System32\winevt\Logs\Microsoft-Windows-WinRM%4Operational.evtx`  EID 91, will show local IPv6. 
+
+
 ##### DHCP
 Grabbing the Windows DHCP logs is a pro-gamer move. Typically on the DC `C:\\Windows\\System32\\dhcp\\`
 
